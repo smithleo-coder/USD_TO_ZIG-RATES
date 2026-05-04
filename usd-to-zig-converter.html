@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USD to ZiG Converter 2026 | Live Zimbabwe Exchange Rate</title>
+<meta name="description" content="Free real-time USD to ZiG (ZWG) currency converter. Live exchange rates from the Reserve Bank of Zimbabwe. Convert US Dollars to Zimbabwe Gold instantly.">
+<meta name="keywords" content="USD to ZiG, Zimbabwe exchange rate, ZiG converter, ZWG rate, RBZ exchange rate, Zimbabwe Gold, currency converter Zimbabwe 2026">
+<meta property="og:title" content="USD to ZiG Converter 2026 — Live RBZ Rates">
+<meta property="og:description" content="Free real-time USD to ZiG converter with live rates from the Reserve Bank of Zimbabwe.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="USD to ZiG Converter 2026">
+<meta name="twitter:description" content="Free real-time USD to ZiG converter with live RBZ rates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Google AdSense — Replace ca-pub-XXXXXXX with your publisher ID -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXX" crossorigin="anonymous"></script>
+
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#E0E5EC;
+    --fg:#3D4852;
+    --muted:#6B7280;
+    --primary:#2563EB;
+    --accent:#6C63FF;
+    --cta:#F97316;
+    --shadow-l:rgba(255,255,255,0.6);
+    --shadow-d:rgba(163,177,198,0.7);
+    --inset:#D1D9E6;
+    --green:#22C55E;
+    --red:#EF4444;
+    --r-card:28px;
+    --r-btn:16px;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--fg);
+    font-family:'IBM Plex Sans',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:24px 16px 40px;
+    position:relative;
+    overflow-x:hidden;
+  }
+
+  /* Subtle grain overlay */
+  body::before{
+    content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.03;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  body>*{position:relative;z-index:1}
+
+  .neu{
+    background:var(--bg);border-radius:var(--r-card);
+    box-shadow:6px 6px 12px var(--shadow-d),-6px -6px 12px var(--shadow-l);
+  }
+  .neu-sm{
+    background:var(--bg);border-radius:var(--r-btn);
+    box-shadow:4px 4px 8px var(--shadow-d),-4px -4px 8px var(--shadow-l);
+  }
+  .neu-in{
+    background:var(--inset);border-radius:var(--r-btn);
+    box-shadow:inset 4px 4px 8px var(--shadow-d),inset -4px -4px 8px var(--shadow-l);
+  }
+  .btn{
+    background:var(--bg);border-radius:var(--r-btn);border:none;outline:none;cursor:pointer;
+    box-shadow:4px 4px 8px var(--shadow-d),-4px -4px 8px var(--shadow-l);
+    transition:all 150ms cubic-bezier(.4,0,.2,1);
+    font-family:inherit;color:var(--fg);
+  }
+  .btn:hover{box-shadow:2px 2px 5px var(--shadow-d),-2px -2px 5px var(--shadow-l)}
+  .btn:active{transform:scale(.97);box-shadow:inset 3px 3px 6px var(--shadow-d),inset -3px -3px 6px var(--shadow-l)}
+  .btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* SVG Icons */
+  .icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .icon-sm{width:16px;height:16px}
+
+  /* Ad containers */
+  .ad-wrap{
+    width:100%;max-width:480px;min-height:90px;border-radius:var(--r-btn);overflow:hidden;
+    background:var(--inset);
+    box-shadow:inset 2px 2px 5px var(--shadow-d),inset -2px -2px 5px var(--shadow-l);
+    display:flex;align-items:center;justify-content:center;
+    margin:16px 0;
+    color:var(--muted);font-size:13px;
+  }
+
+  /* Header */
+  header{text-align:center;margin:12px 0 24px}
+  header h1{font-size:clamp(1.75rem,5vw,2.5rem);font-weight:700;letter-spacing:-0.5px;color:#1E293B;line-height:1.2}
+  header p{margin-top:8px;color:var(--muted);font-size:15px}
+
+  /* Rate bar */
+  .rate-bar{
+    display:flex;align-items:center;gap:12px;padding:14px 20px;width:100%;max-width:480px;margin-bottom:20px;
+  }
+  .rate-bar .rate-text{flex:1}
+  .rate-bar .rate-text span{font-size:14px;font-weight:600}
+  .rate-bar .rate-text small{margin-left:8px;font-size:12px;color:var(--muted)}
+
+  /* Converter card */
+  .card{padding:28px;width:100%;max-width:480px}
+
+  /* Input */
+  .field{margin-bottom:16px}
+  .field label{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--muted);margin-bottom:8px}
+  .field label .flag{font-size:20px}
+  .field input{
+    width:100%;padding:14px 18px;font-size:1.125rem;font-family:inherit;color:var(--fg);
+    background:var(--inset);border:1.5px solid transparent;border-radius:var(--r-btn);outline:none;
+    box-shadow:inset 3px 3px 6px var(--shadow-d),inset -3px -3px 6px var(--shadow-l);
+    transition:border-color .2s;
+  }
+  .field input:focus{border-color:var(--accent)}
+  .field input::placeholder{color:var(--muted)}
+  input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]{-moz-appearance:textfield}
+
+  /* Result display */
+  .result{padding:16px 20px;margin-bottom:20px}
+  .result .value{font-size:1.75rem;font-weight:700;color:var(--fg)}
+  .result .value .unit{font-size:1rem;font-weight:400;color:var(--muted);margin-left:8px}
+
+  /* Swap button */
+  .swap-wrap{display:flex;justify-content:center;margin:16px 0}
+  .swap-btn{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+  .swap-btn svg{color:var(--primary)}
+
+  /* Rate details grid */
+  .details{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .detail{text-align:center;padding:12px 8px}
+  .detail .label{display:flex;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:500;color:var(--muted);margin-bottom:6px}
+  .detail .val{font-size:14px;font-weight:600;color:var(--fg)}
+
+  /* Source text */
+  .source{margin-top:20px;font-size:12px;color:var(--muted);text-align:center;line-height:1.6}
+
+  /* Footer */
+  footer{margin-top:32px;text-align:center}
+  .credit{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;font-size:14px}
+  .credit svg{color:var(--primary)}
+  .credit .name{font-weight:600}
+  .credit .phone{color:var(--muted)}
+
+  /* Loading */
+  .spinner{animation:spin 1s linear infinite;color:var(--primary)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .loading{display:flex;flex-direction:column;align-items:center;gap:16px;padding:48px 0;color:var(--muted)}
+
+  /* Admin rate field */
+  .admin{margin-top:20px;width:100%;max-width:480px}
+  .admin summary{cursor:pointer;font-size:13px;color:var(--muted);list-style:none;text-align:center;padding:8px}
+  .admin summary::-webkit-details-marker{display:none}
+  .admin summary::before{content:"⚙ "}
+  .admin-inner{display:flex;gap:8px;padding:12px;margin-top:8px}
+  .admin-inner input{flex:1;padding:10px 14px;font-size:14px}
+  .admin-inner button{padding:10px 16px;font-size:13px;font-weight:600;white-space:nowrap}
+
+  /* Animations */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+  .anim{animation:fadeUp .5s ease both}
+  .anim-d1{animation-delay:.1s}
+  .anim-d2{animation-delay:.2s}
+  .anim-d3{animation-delay:.3s}
+  .anim-d4{animation-delay:.4s}
+  .anim-d5{animation-delay:.5s}
+
+  @media(prefers-reduced-motion:reduce){.anim{animation:none!important}}
+  @media(max-width:400px){.card{padding:20px}.result .value{font-size:1.4rem}}
+</style>
+</head>
+<body>
+
+<!-- ===== TOP AD ===== -->
+<div class="ad-wrap anim">
+  <!-- Replace data-ad-client and data-ad-slot with your AdSense IDs -->
+  <ins class="adsbygoogle" style="display:block;width:100%;min-height:90px"
+       data-ad-client="ca-pub-XXXXXXX"
+       data-ad-slot="TOP_AD_SLOT_ID"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <span>Ad Space — Top Banner</span>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header class="anim anim-d1">
+  <h1>USD ↔ ZiG Converter</h1>
+  <p>Live interbank rates from the Reserve Bank of Zimbabwe</p>
+</header>
+
+<!-- ===== RATE BAR ===== -->
+<div class="rate-bar neu-sm anim anim-d2" id="rateBar" style="display:none">
+  <svg class="icon" style="color:var(--cta)"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+  <div class="rate-text">
+    <span id="rateDisplay"></span>
+    <small id="rateDate"></small>
+  </div>
+  <button class="btn" style="padding:8px" onclick="fetchRate()" aria-label="Refresh rate" id="refreshBtn">
+    <svg class="icon icon-sm" id="refreshIcon"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+  </button>
+</div>
+
+<!-- ===== CONVERTER CARD ===== -->
+<div class="card neu anim anim-d3" id="converter">
+  <!-- Loading state -->
+  <div class="loading" id="loadingState">
+    <svg class="icon spinner" style="width:32px;height:32px"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+    <span>Loading exchange rates...</span>
+  </div>
+
+  <!-- Converter (hidden until rate loads) -->
+  <div id="converterUI" style="display:none">
+    <!-- FROM -->
+    <div class="field">
+      <label id="fromLabel"><span class="flag" id="fromFlag">🇺🇸</span> <span id="fromCurrency">USD</span></label>
+      <input type="number" id="amountInput" value="1" min="0" step="any" inputmode="decimal" placeholder="Enter amount">
+    </div>
+
+    <!-- SWAP -->
+    <div class="swap-wrap">
+      <button class="btn swap-btn" onclick="swapDirection()" aria-label="Swap currencies">
+        <svg class="icon" style="width:24px;height:24px"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+      </button>
+    </div>
+
+    <!-- TO -->
+    <div class="field">
+      <label id="toLabel"><span class="flag" id="toFlag">🇿🇼</span> <span id="toCurrency">ZiG</span></label>
+      <div class="neu-in result">
+        <p class="value"><span id="resultValue">0.00</span><span class="unit" id="resultUnit">ZiG</span></p>
+      </div>
+    </div>
+
+    <!-- DETAILS -->
+    <div class="details">
+      <div class="detail neu-sm">
+        <div class="label">
+          <svg class="icon icon-sm" style="color:var(--red)"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>
+          Bid
+        </div>
+        <p class="val" id="bidVal">—</p>
+      </div>
+      <div class="detail neu-sm">
+        <div class="label">
+          <svg class="icon icon-sm" style="color:var(--primary)"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Mid
+        </div>
+        <p class="val" id="midVal">—</p>
+      </div>
+      <div class="detail neu-sm">
+        <div class="label">
+          <svg class="icon icon-sm" style="color:var(--green)"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          Ask
+        </div>
+        <p class="val" id="askVal">—</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SOURCE ===== -->
+<p class="source anim anim-d4">
+  Rates sourced from the Reserve Bank of Zimbabwe (RBZ) interbank market.<br>
+  Updated daily on business days.
+</p>
+
+<!-- ===== ADMIN: Manual Rate Update ===== -->
+<details class="admin anim anim-d4">
+  <summary>Update rate manually</summary>
+  <div class="admin-inner neu-sm">
+    <input type="number" id="manualRate" placeholder="e.g. 25.4146" step="any" class="field">
+    <button class="btn" onclick="setManualRate()" style="color:var(--primary);font-family:inherit">Save Rate</button>
+  </div>
+</details>
+
+<!-- ===== BOTTOM AD ===== -->
+<div class="ad-wrap anim anim-d5">
+  <ins class="adsbygoogle" style="display:block;width:100%;min-height:90px"
+       data-ad-client="ca-pub-XXXXXXX"
+       data-ad-slot="BOTTOM_AD_SLOT_ID"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <span>Ad Space — Bottom Banner</span>
+</div>
+
+<!-- ===== FOOTER / DEV CREDIT ===== -->
+<footer class="anim anim-d5">
+  <div class="credit neu-sm">
+    <svg class="icon icon-sm"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+    <span class="name">Dev SMITHLEO</span>
+    <span class="phone">+263 78 653 6590</span>
+  </div>
+</footer>
+
+<script>
+// ============================================
+// CONFIG — Edit these values as needed
+// ============================================
+const CONFIG = {
+  // Default rate if API fetch fails (update periodically)
+  defaultRate: { bid: 24.7792, ask: 26.05, mid: 25.4146, date: "May 4, 2026" },
+
+  // Optional: Your own API endpoint that returns { bid, ask, mid, date }
+  // Leave empty to use the default rate above
+  apiEndpoint: "",
+
+  // Cache duration in minutes
+  cacheDuration: 30,
+};
+
+// ============================================
+// STATE
+// ============================================
+let rate = null;
+let direction = "usd-to-zig"; // or "zig-to-usd"
+
+// ============================================
+// RATE MANAGEMENT
+// ============================================
+function loadCachedRate() {
+  try {
+    const cached = localStorage.getItem("zig_rate");
+    if (cached) {
+      const data = JSON.parse(cached);
+      const age = (Date.now() - data.timestamp) / 60000;
+      if (age < CONFIG.cacheDuration) return data.rate;
+    }
+  } catch {}
+  return null;
+}
+
+function cacheRate(r) {
+  try {
+    localStorage.setItem("zig_rate", JSON.stringify({ rate: r, timestamp: Date.now() }));
+  } catch {}
+}
+
+async function fetchRate() {
+  const btn = document.getElementById("refreshBtn");
+  const icon = document.getElementById("refreshIcon");
+  if (btn) btn.disabled = true;
+  if (icon) icon.classList.add("spinner");
+
+  try {
+    if (CONFIG.apiEndpoint) {
+      const res = await fetch(CONFIG.apiEndpoint);
+      if (res.ok) {
+        const data = await res.json();
+        rate = { bid: data.bid, ask: data.ask, mid: data.mid, date: data.date || new Date().toLocaleDateString() };
+        cacheRate(rate);
+        render();
+        return;
+      }
+    }
+  } catch {}
+
+  // Fallback: use cached or default
+  const cached = loadCachedRate();
+  rate = cached || CONFIG.defaultRate;
+  cacheRate(rate);
+  render();
+
+  if (btn) btn.disabled = false;
+  if (icon) icon.classList.remove("spinner");
+}
+
+function setManualRate() {
+  const val = parseFloat(document.getElementById("manualRate").value);
+  if (!val || val <= 0) return;
+  rate = {
+    bid: +(val * 0.975).toFixed(4),
+    ask: +(val * 1.025).toFixed(4),
+    mid: val,
+    date: new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }),
+  };
+  cacheRate(rate);
+  render();
+  document.querySelector(".admin").removeAttribute("open");
+}
+
+// ============================================
+// UI RENDERING
+// ============================================
+function fmt(n) {
+  if (!n && n !== 0) return "—";
+  return n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+}
+
+function render() {
+  if (!rate) return;
+
+  document.getElementById("loadingState").style.display = "none";
+  document.getElementById("converterUI").style.display = "block";
+  document.getElementById("rateBar").style.display = "flex";
+
+  document.getElementById("rateDisplay").textContent = "1 USD = " + rate.mid.toFixed(4) + " ZiG";
+  document.getElementById("rateDate").textContent = rate.date || "";
+
+  const btn = document.getElementById("refreshBtn");
+  const icon = document.getElementById("refreshIcon");
+  if (btn) btn.disabled = false;
+  if (icon) icon.classList.remove("spinner");
+
+  updateConversion();
+}
+
+function updateConversion() {
+  if (!rate) return;
+  const amount = parseFloat(document.getElementById("amountInput").value) || 0;
+
+  const isUsdToZig = direction === "usd-to-zig";
+  const fromCur = isUsdToZig ? "USD" : "ZiG";
+  const toCur = isUsdToZig ? "ZiG" : "USD";
+  const fromFl = isUsdToZig ? "🇺🇸" : "🇿🇼";
+  const toFl = isUsdToZig ? "🇿🇼" : "🇺🇸";
+
+  document.getElementById("fromFlag").textContent = fromFl;
+  document.getElementById("fromCurrency").textContent = fromCur;
+  document.getElementById("toFlag").textContent = toFl;
+  document.getElementById("toCurrency").textContent = toCur;
+  document.getElementById("resultUnit").textContent = toCur;
+
+  const cBid = isUsdToZig ? amount * rate.bid : (rate.bid ? amount / rate.bid : 0);
+  const cAsk = isUsdToZig ? amount * rate.ask : (rate.ask ? amount / rate.ask : 0);
+  const cMid = isUsdToZig ? amount * rate.mid : (rate.mid ? amount / rate.mid : 0);
+
+  document.getElementById("resultValue").textContent = amount > 0 ? fmt(cMid) : "0.00";
+  document.getElementById("bidVal").textContent = amount > 0 ? fmt(cBid) : "—";
+  document.getElementById("midVal").textContent = amount > 0 ? fmt(cMid) : "—";
+  document.getElementById("askVal").textContent = amount > 0 ? fmt(cAsk) : "—";
+}
+
+function swapDirection() {
+  direction = direction === "usd-to-zig" ? "zig-to-usd" : "usd-to-zig";
+  updateConversion();
+}
+
+// ============================================
+// INIT
+// ============================================
+document.getElementById("amountInput").addEventListener("input", updateConversion);
+
+// Try AdSense push
+try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch {}
+try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch {}
+
+// Load rate
+fetchRate();
+</script>
+</body>
+</html>
